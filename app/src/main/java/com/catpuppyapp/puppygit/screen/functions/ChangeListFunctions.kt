@@ -24,6 +24,7 @@ import com.catpuppyapp.puppygit.utils.doJobThenOffLoading
 import com.catpuppyapp.puppygit.utils.getSecFromTime
 import com.catpuppyapp.puppygit.utils.replaceStringResList
 import com.catpuppyapp.puppygit.utils.showErrAndSaveLog
+import com.github.git24j.core.GitException
 import com.github.git24j.core.Repository
 import com.github.git24j.core.Tree
 
@@ -518,6 +519,7 @@ object ChangeListFunctions {
         dbContainer: AppContainer,
         forcePush_pushWithLease: Boolean = false,
         forcePush_expectedRefspecForLease:String = "",
+        onNonFastForwardError: (() -> Unit)? = null
 
     ) : Boolean {
         try {
@@ -583,6 +585,10 @@ object ChangeListFunctions {
             //关闭底栏，如果需要的话
             if (requireCloseBottomBar) {
                 bottomBarActDoneCallback("", curRepoFromParentPage)
+            }
+
+            if(e is GitException && e.code == GitException.ErrorCode.ENONFASTFORWARD) {
+                onNonFastForwardError?.invoke()
             }
 
             //log

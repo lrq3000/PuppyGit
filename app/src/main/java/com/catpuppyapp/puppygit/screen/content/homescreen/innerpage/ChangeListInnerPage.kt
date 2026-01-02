@@ -939,7 +939,8 @@ fun ChangeListInnerPage(
                                 activityContext = activityContext,
                                 loadingText = loadingText,
                                 bottomBarActDoneCallback = bottomBarActDoneCallback,
-                                dbContainer = dbContainer
+                                dbContainer = dbContainer,
+                                onNonFastForwardError = initForcePushDialog
                             )
 
                             if(success) {
@@ -1556,7 +1557,8 @@ fun ChangeListInnerPage(
                                         activityContext = activityContext,
                                         loadingText = loadingText,
                                         bottomBarActDoneCallback = bottomBarActDoneCallback,
-                                        dbContainer = dbContainer
+                                        dbContainer = dbContainer,
+                                        onNonFastForwardError = initForcePushDialog
                                     )
 
                                     if(success) {
@@ -2916,7 +2918,8 @@ fun ChangeListInnerPage(
                                                                 activityContext = activityContext,
                                                                 loadingText = loadingText,
                                                                 bottomBarActDoneCallback = bottomBarActDoneCallback,
-                                                                dbContainer = dbContainer
+                                                                dbContainer = dbContainer,
+                                                                onNonFastForwardError = initForcePushDialog
                                                             )
                                                             if (!success) {
                                                                 requireShowToast(activityContext.getString(R.string.push_failed))
